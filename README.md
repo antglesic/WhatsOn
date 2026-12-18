@@ -20,6 +20,10 @@ WhatsOn is a .NET-based API solution for searching and retrieving movie and TV s
 
 ## Getting Started
 
+The solution requires the .NET 11 SDK and the .NET 10 runtime. The AppHost and web projects target .NET 11; the API targets .NET 10.
+
+The requested `Microsoft.AspNetCore.WebUtilities` 11.0.0-rc.3.26522.148 is affected by [GHSA-x33c-w48q-qrgc](https://github.com/advisories/GHSA-x33c-w48q-qrgc); version 11.0.0 is patched.
+
 1. Set up your TMDB API key using `set-tmdb-access-token.cmd`
 2. Run the solution using the AppHost project for local development
 3. Access the API endpoints at `/movies` and `/shows`

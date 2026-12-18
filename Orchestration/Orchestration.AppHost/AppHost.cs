@@ -10,7 +10,7 @@ var cache = builder.AddRedis("cache")
 		c.WithUrls(u => u.Urls.ForEach(url => url.DisplayText = "RedisInsight instance"));
 	});
 
-var apiService = builder.AddProject<Projects.WhatsOn_Api>("api")
+var apiService = builder.AddDotnetProject("api", "../../WhatsOn.Api/WhatsOn.Api.csproj")
 	.WithUrls(u =>
 	{
 		u.Urls.ForEach(u =>
@@ -23,11 +23,11 @@ var apiService = builder.AddProject<Projects.WhatsOn_Api>("api")
 	.WithReference(cache)
 	.WaitFor(cache);
 
-builder.AddProject<Projects.WhatsOn_WebApplication>("web")
+builder.AddDotnetProject("web", "../../WhatsOn.WebApplication/WhatsOn.WebApplication.csproj")
 	.WithHttpHealthCheck("/health")
 	.WithReference(apiService)
 	.WaitFor(apiService)
-	.WithHttpsEndpoint(port: 7066, name: "web-https"); ;
+	.WithHttpsEndpoint(port: 7066, name: "web-https");
 
 await builder
 	.Build()
